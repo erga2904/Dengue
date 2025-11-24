@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DengueSmart - Deteksi Dini</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Mirip Google Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js & FontAwesome -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-anim"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-card fade-in-down">
+            <div class="header-content">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-mosquito"></i>
+                </div>
+                <div>
+                    <h1>DengueSmart</h1>
+                    <p>Simulasi Cerdas Deteksi Dini Demam Berdarah</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Infografik Section -->
+        <section class="infographics fade-in-up delay-1">
+            <div class="glass-card info-card">
+                <div class="icon-bg"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                <h3>Gejala Akut</h3>
+                <p>Demam mendadak tinggi adalah indikator utama fase awal infeksi dengue.</p>
+            </div>
+            <div class="glass-card info-card">
+                <div class="icon-bg"><i class="fa-solid fa-microchip"></i></div>
+                <h3>AI Random Forest</h3>
+                <p>Algoritma mempelajari pola historis pasien untuk prediksi yang akurat.</p>
+            </div>
+            <div class="glass-card info-card">
+                <div class="icon-bg"><i class="fa-solid fa-hospital-user"></i></div>
+                <h3>Aksi Cepat</h3>
+                <p>Deteksi dini mencegah komplikasi serius seperti <i>Dengue Shock Syndrome</i>.</p>
+            </div>
+        </section>
+
+        <!-- Main Content: Form & Result -->
+        <section class="main-grid">
+            <!-- Form Input -->
+            <div class="glass-card input-section fade-in-left delay-2">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-clipboard-check"></i> Cek Gejala Klinis</h2>
+                </div>
+                <p class="subtitle">Centang gejala yang dialami pasien saat ini:</p>
+                
+                <form id="predictionForm">
+                    <div class="checkbox-wrapper">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="fever">
+                            <div class="checkbox-box">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="label-text">Demam Tinggi (>38°C)</span>
+                        </label>
+
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="headache">
+                            <div class="checkbox-box">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="label-text">Sakit Kepala Berat</span>
+                        </label>
+
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="jointPain">
+                            <div class="checkbox-box">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="label-text">Nyeri Sendi / Otot</span>
+                        </label>
+
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="bleeding">
+                            <div class="checkbox-box">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="label-text">Tanda Pendarahan</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Analisis Risiko
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Display -->
+            <div class="glass-card result-section fade-in-right delay-2" id="resultCard">
+                <div class="result-content">
+                    <div class="status-icon" id="statusIcon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3>Hasil Prediksi</h3>
+                    <p id="resultText" class="result-message">Silakan masukkan data gejala untuk memulai analisis.</p>
+                    
+                    <div class="stats-container" style="display: none;" id="statsContainer">
+                        <div class="stat-label">Probabilitas Risiko</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="probBar" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid fade-in-up delay-3">
+            <div class="glass-card chart-card">
+                <h3><i class="fa-solid fa-chart-pie"></i> Proporsi Data Latih</h3>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="glass-card chart-card">
+                <h3><i class="fa-solid fa-chart-simple"></i> Pola Gejala (Positif)</h3>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>UTS Pemodelan dan Simulasi &copy; 2025 | Powered by Flask & Random Forest</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
